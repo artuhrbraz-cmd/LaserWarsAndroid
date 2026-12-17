@@ -13,7 +13,7 @@
 </style>
 <script>
 (()=>{let gotSensor=false,manualHeading=0,lastX=null,drag=false,manualMode=false;
-const mark=e=>{if(!e.manualFake&&(Number.isFinite(e.webkitCompassHeading)||Number.isFinite(e.alpha)))gotSensor=true};
+const mark=e=>{if(!e.manualFake&&(Number.isFinite(e.webkitCompassHeading)||(e.absolute===true&&Number.isFinite(e.alpha))))gotSensor=true};
 addEventListener('deviceorientation',mark,true);addEventListener('deviceorientationabsolute',mark,true);
 function fake(){const e=new Event('deviceorientation');Object.defineProperties(e,{alpha:{value:(360-manualHeading+360)%360},beta:{value:90},absolute:{value:true},manualFake:{value:true}});dispatchEvent(e)}
 setTimeout(()=>{const readout=document.getElementById('heading');if(gotSensor||(readout&&readout.textContent!=='--°'))return;manualMode=true;
