@@ -51,7 +51,7 @@ html,body{width:100%;height:100%;height:100dvh;overscroll-behavior:none;touch-ac
 (()=>{'use strict';
 const SUPA_URL='https://xlazpgwsxilrjtvohyij.supabase.co',KEY='sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3',SERVER_PUBLIC_KEY='MCowBQYDK2VwAyEA0WE9T6CqzrEnTAGDAyXtzjB3lu/D33+eu3W73M1mGbs=';
 const $=id=>document.getElementById(id),screens=[...document.querySelectorAll('.screen')],get=(k,d)=>{try{return JSON.parse(localStorage.getItem('lw_'+k))??d}catch{return d}},put=(k,v)=>localStorage.setItem('lw_'+k,JSON.stringify(v));
-const S={db:null,ch:null,room:'',roomToken:null,id:get('id','p-'+crypto.randomUUID().slice(0,12)),name:get('name',''),host:false,players:new Map(),stream:null,cameraPromise:null,fullscreenPromise:null,entering:false,gps:null,watch:null,heading:null,pitch:0,manual:false,damage:0,lastHit:0,dead:false,active:false,start:0,fire:null,lastState:0,seen:new Set(),vision:null,personInCrosshair:false,visionBusy:false,poseZone:"TRONCO",poseScore:0,audio:null,sound:get("sound",true),ammo:30,maxAmmo:30,reloading:false,weaponDisabledUntil:0,weaponDisableTimer:null,fireMode:get("fireMode","auto"),weapon:get('weapon','Fuzil de Assalto'),coins:get('coins',0),magazineUpgrades:get('magazineUpgrades',{}),zoom:1,roundWins:get('roundWins',[]),teamColor:null,currentTargetId:null,currentTargetName:'',lastShotAt:0,sens:get('sens',1),vibe:get('vibe',true),names:get('names',true)};
+const S={db:null,ch:null,room:'',roomToken:null,id:get('id','p-'+crypto.randomUUID().slice(0,12)),name:get('name',''),host:false,players:new Map(),stream:null,cameraPromise:null,fullscreenPromise:null,entering:false,gps:null,watch:null,heading:null,pitch:0,manual:false,damage:0,lastHit:0,dead:false,active:false,start:0,fire:null,lastState:0,seen:new Set(),vision:null,personInCrosshair:false,visionBusy:false,poseZone:"TRONCO",poseScore:0,audio:null,sound:get("sound",true),ammo:30,maxAmmo:30,reloading:false,weaponDisabledUntil:0,weaponDisableTimer:null,fireMode:get("fireMode","auto"),weapon:get('weapon','Fuzil de Assalto'),coins:get('coins',0),magazineUpgrades:get('magazineUpgrades',{}),zoom:1,roundWins:get('roundWins',[]),teamColor:null,currentTargetId:null,currentTargetName:'',motionSamples:[],lastShotAt:0,sens:get('sens',1),vibe:get('vibe',true),names:get('names',true)};
 put('id',S.id);
 const AUDIO_ASSETS={fire:{'Fuzil de Assalto':'assets/audio/weapons/assault-rifle-shot.mp3','Escopeta':'assets/audio/weapons/shotgun-shot.mp3','Rifle de Precisão':'assets/audio/weapons/sniper-shot.mp3','Pistola':'assets/audio/weapons/pistol-shot.mp3'},reload:'assets/audio/reload.mp3'};const audioCache={};function soundFx(kind){if(!S.sound)return;const src=kind==='fire'?AUDIO_ASSETS.fire[S.weapon]:AUDIO_ASSETS[kind];if(src){let a=audioCache[src];if(!a){a=new Audio(src);a.preload='auto';a.volume=1;audioCache[src]=a}try{a.pause();a.currentTime=0;a.volume=1;const p=a.play();if(p&&p.catch)p.catch(()=>playSynthSound(kind));return}catch(e){}}playSynthSound(kind)}function playSynthSound(kind){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;S.audio=S.audio||new AC();if(S.audio.state==='suspended')S.audio.resume();const ctx=S.audio;const tone=(f,d,type='sine',vol=.08,end=f)=>{const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(35,end),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(1,vol),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02)};if(kind==='fire'){tone(720,.09,'sawtooth',.7,190);tone(145,.11,'triangle',.55,75)}else if(kind==='reload'){tone(380,.12,'square',.55,520);setTimeout(()=>tone(620,.13,'sine',.65,850),180)}else if(kind==='hit'){tone(190,.18,'triangle',.9,65);setTimeout(()=>tone(110,.15,'sawtooth',.65,55),70)}else if(kind==='death'){tone(440,.42,'sawtooth',.7,60);setTimeout(()=>tone(95,.5,'triangle',.7,40),180)}else if(kind==='confirm'){tone(540,.09,'sine',.5,760)}}catch(e){}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
@@ -145,7 +145,54 @@ function openBattleInventory(){stopFiring();updateInventoryUI();$('battleInvento
 function closeBattleInventory(){$('battleInventory').classList.remove('show')}
 function updateInventoryUI(){$('coinBalance').textContent=S.coins;$('battleWeapons').innerHTML=Object.entries(WEAPONS).map(([n,w])=>'<button class="battle-item '+(S.weapon===n?'active':'')+'" data-battle-weapon="'+esc(n)+'"><img class="weapon-photo" src="assets/images/weapons/'+({'Fuzil de Assalto':'assault-rifle','Escopeta':'shotgun','Rifle de Precisão':'sniper-rifle','Pistola':'pistol'}[n])+'.jpg" alt="" onerror="this.hidden=true">'+esc(n.toUpperCase())+'<small>'+magazineSize(n)+' tiros · dano '+w.damage+'</small></button>').join('');$('upgradeInfo').textContent='Melhorias antigas ficam salvas, mas ainda não são aplicadas pelo servidor protegido.';$('buyMagazine').disabled=true;document.querySelectorAll('[data-battle-weapon]').forEach(b=>b.onclick=()=>{setWeapon(b.dataset.battleWeapon);closeBattleInventory()})}
 function awardWin(opponentId,at){const winKey=opponentId+'-'+(at||Date.now());if(S.roundWins.includes(winKey))return;S.roundWins.push(winKey);if(S.roundWins.length>100)S.roundWins.shift();S.coins+=50;put('roundWins',S.roundWins);put('coins',S.coins);updateInventoryUI();feed('VITÓRIA! +50 MOEDAS');toast('Você venceu! +50 moedas')}
-async function fire(){if(!S.active||S.dead||S.reloading||$('battleInventory').classList.contains('show'))return;if(Date.now()<S.weaponDisabledUntil){updateWeaponStatus();return}if(Date.now()-S.lastShotAt<cadence())return;S.lastShotAt=Date.now();if(S.ammo<=0){stopFiring();toast('Sem munição. Recarregue!');return}const freshPose=Date.now()-(S.lastPoseAt||0)<=250;const target=(S.personInCrosshair===true&&freshPose&&S.currentTargetId)?S.players.get(S.currentTargetId):null;const shotId=S.id+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);soundFx('fire');try{const result=target?await serverApi('shoot',{targetId:target.id,weapon:S.weapon,zone:S.poseZone,shotId}):await serverApi('shoot_miss',{weapon:S.weapon,shotId});S.ammo=result.ammo;$('ammo').textContent=S.ammo+' / '+S.maxAmmo}catch(e){if(e.code==='out_of_ammo'){S.ammo=0;$('ammo').textContent='0 / '+S.maxAmmo;stopFiring();toast('Sem munição. Recarregue!')}else if(e.code!=='fire_rate')toast(e.code==='weapon_disabled'?'Sua arma está desativada.':e.message||'Disparo recusado pelo servidor.')}}
+function zoneAtShotPoint(box,x,y){
+ const nx=Math.max(0,Math.min(1,(x-box.left)/Math.max(1,box.right-box.left)));
+ const ny=Math.max(0,Math.min(1,(y-box.top)/Math.max(1,box.bottom-box.top)));
+ if(ny<.20)return "CABEÇA";
+ if(ny>=.66)return nx<.5?"PERNA ESQUERDA":"PERNA DIREITA";
+ if(nx<.22)return "BRAÇO ESQUERDO";
+ if(nx>.78)return "BRAÇO DIREITO";
+ return "TRONCO";
+}
+async function predictShotCrossing(shotAt,enemyId){
+ const shotX=innerWidth/2,shotY=innerHeight/2;
+ await new Promise(resolve=>setTimeout(resolve,175));
+ if(!S.active||S.dead||!S.players.has(enemyId))return null;
+ const toleranceX=innerWidth*.025,toleranceY=innerHeight*.025;
+ const sample=S.motionSamples.filter(p=>p.at>shotAt&&p.at<=shotAt+190).sort((a,b)=>a.at-b.at);
+ for(const p of sample){
+  if(p.right>=shotX-toleranceX&&p.left<=shotX+toleranceX&&p.bottom>=shotY-toleranceY&&p.top<=shotY+toleranceY){
+   return {zone:zoneAtShotPoint(p,shotX,shotY),at:p.at};
+  }
+ }
+ return null;
+}
+async function fire(){
+ if(!S.active||S.dead||S.reloading||$('battleInventory').classList.contains('show'))return;
+ if(Date.now()<S.weaponDisabledUntil){updateWeaponStatus();return}
+ if(Date.now()-S.lastShotAt<cadence())return;
+ S.lastShotAt=Date.now();
+ if(S.ammo<=0){stopFiring();toast('Sem munição. Recarregue!');return}
+ const shotAt=Date.now(),freshPose=shotAt-(S.lastPoseAt||0)<=250;
+ const enemy=[...S.players.values()].find(p=>p.id!==S.id)||null;
+ const target=(S.personInCrosshair===true&&freshPose&&S.currentTargetId)?S.players.get(S.currentTargetId):null;
+ const shotId=S.id+'-'+shotAt+'-'+Math.random().toString(36).slice(2,7);
+ soundFx('fire');
+ try{
+  let hitTarget=target,hitZone=target?S.poseZone:"TRONCO";
+  if(!hitTarget&&enemy){
+   const predicted=await predictShotCrossing(shotAt,enemy.id);
+   if(predicted){hitTarget=enemy;hitZone=predicted.zone}
+  }
+  const result=hitTarget
+   ?await serverApi('shoot',{targetId:hitTarget.id,weapon:S.weapon,zone:hitZone,shotId})
+   :await serverApi('shoot_miss',{weapon:S.weapon,shotId});
+  S.ammo=result.ammo;$('ammo').textContent=S.ammo+' / '+S.maxAmmo;
+ }catch(e){
+  if(e.code==='out_of_ammo'){S.ammo=0;$('ammo').textContent='0 / '+S.maxAmmo;stopFiring();toast('Sem munição. Recarregue!')}
+  else if(e.code!=='fire_rate')toast(e.code==='weapon_disabled'?'Sua arma está desativada.':e.message||'Disparo recusado pelo servidor.')
+ }
+}
 function stopFiring(){clearInterval(S.fire);S.fire=null}
 function updateWeaponStatus(){const left=Math.max(0,Math.ceil((S.weaponDisabledUntil-Date.now())/1000));$("weaponStatus").textContent=left>0?"ARMA DESATIVADA · "+left+"s":"";$("fire").disabled=left>0;$("fire").style.opacity=left>0?".35":"";if(left>0){clearTimeout(S.weaponDisableTimer);S.weaponDisableTimer=setTimeout(updateWeaponStatus,200)}}
 function disableWeapon(){S.weaponDisabledUntil=Date.now()+10000;stopFiring();updateWeaponStatus();toast("SUA ARMA FOI ATINGIDA! 10 SEGUNDOS SEM ATIRAR.");feed("ARMA DESATIVADA POR 10 SEGUNDOS")}
@@ -208,6 +255,7 @@ async function visionLoop(){
    const b=S.personTracker,w=video.videoWidth,h=video.videoHeight;
    const a=screenPoint(b.x,b.y,w,h),z=screenPoint(b.x+b.w,b.y+b.h,w,h);
    const left=Math.max(0,Math.min(a.x,z.x)),right=Math.min(innerWidth,Math.max(a.x,z.x)),top=Math.max(0,Math.min(a.y,z.y)),bottom=Math.min(innerHeight,Math.max(a.y,z.y));
+   const sampleAt=Date.now();S.motionSamples.push({at:sampleAt,left,right,top,bottom});S.motionSamples=S.motionSamples.filter(p=>sampleAt-p.at<=450).slice(-8);
    // A caixa de detecção fica apenas nos cálculos internos; nada é desenhado na tela.
    $("bodyBoxes").innerHTML="";
    const cx=innerWidth/2,cy=innerHeight/2;
@@ -228,7 +276,7 @@ async function visionLoop(){
    $("aim").textContent=S.personInCrosshair?"ALVO NA MIRA · PODE ATIRAR":inside?"PESSOA NA MIRA · CONFIRMANDO":"PESSOA IDENTIFICADA · MIRE NELA";
   }else{
    S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;S.currentTargetName="";
-   S.personTracker=null;$("bodyBoxes").innerHTML="";
+   S.personTracker=null;S.motionSamples=[];$("bodyBoxes").innerHTML="";
    $("aim").textContent="PROCURANDO UMA PESSOA…";
   }
  }catch(e){
