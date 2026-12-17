@@ -186,7 +186,7 @@ async function visionLoop(){
  S.visionBusy=true;
  try{
   const predictions=await S.personDetector.detect(video,8);
-  const people=predictions.filter(p=>p.class==="person"&&p.score>=.35&&p.bbox&&p.bbox[2]>=24&&p.bbox[3]>=48)
+  const people=predictions.filter(p=>p.class==="person"&&p.score>=.22&&p.bbox&&p.bbox[2]>=12&&p.bbox[3]>=20)
    .map(p=>({x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],score:p.score}));
   let chosen=null;
   if(S.personTracker&&people.length){
@@ -208,12 +208,19 @@ async function visionLoop(){
    const left=Math.min(a.x,z.x),right=Math.max(a.x,z.x),top=Math.min(a.y,z.y),bottom=Math.max(a.y,z.y);
    const cx=innerWidth/2,cy=innerHeight/2;
    const inside=cx>=left&&cx<=right&&cy>=top&&cy<=bottom;
+   const nx=Math.max(0,Math.min(1,(cx-left)/Math.max(1,right-left)));
+   const ny=Math.max(0,Math.min(1,(cy-top)/Math.max(1,bottom-top)));
+   let zone="TRONCO";
+   if(ny<.20)zone="CABEÇA";
+   else if(ny>=.66)zone=nx<.5?"PERNA ESQUERDA":"PERNA DIREITA";
+   else if(nx<.22)zone="BRAÇO ESQUERDO";
+   else if(nx>.78)zone="BRAÇO DIREITO";
    S.targetFrames=inside?(S.targetFrames||0)+1:0;
    S.lastPoseAt=Date.now();
    S.personInCrosshair=S.targetFrames>=2;
    S.currentTargetId=S.personInCrosshair?enemy.id:null;
    S.currentTargetName=enemy.name||"";
-   S.poseZone="TRONCO";S.poseScore=chosen.score;
+   S.poseZone=zone;S.poseScore=chosen.score;
    $("aim").textContent=S.personInCrosshair?"MIRA CONFIRMADA · ALVO NO CENTRO":inside?"CONFIRMANDO ALVO…":"ALVO RASTREADO · MIRE NELE";
   }else{
    S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;S.currentTargetName="";
