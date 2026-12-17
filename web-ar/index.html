@@ -19,14 +19,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 (()=>{'use strict';
-const URL='https://xlazpgwsxilrjtvohyij.supabase.co',KEY='sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3';
+const SUPA_URL='https://xlazpgwsxilrjtvohyij.supabase.co',KEY='sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3';
 const $=id=>document.getElementById(id),screens=[...document.querySelectorAll('.screen')],get=(k,d)=>{try{return JSON.parse(localStorage.getItem('lw_'+k))??d}catch{return d}},put=(k,v)=>localStorage.setItem('lw_'+k,JSON.stringify(v));
 const S={db:null,ch:null,room:'',id:get('id','p-'+crypto.randomUUID().slice(0,12)),name:get('name',''),host:false,players:new Map(),stream:null,gps:null,watch:null,heading:null,pitch:0,manual:false,damage:0,lastHit:0,dead:false,active:false,start:0,fire:null,lastState:0,seen:new Set(),weapon:get('weapon','Pulse Rifle'),sens:get('sens',1),vibe:get('vibe',true),names:get('names',true)};
 put('id',S.id);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
 function net(t,ok){$('net').textContent='● '+t;$('net').classList.toggle('off',!ok)}
 function show(id){screens.forEach(x=>x.classList.toggle('on',x.id===id));$('nav').classList.toggle('hidden',id==='game'||id==='lobby');if(id!=='game')$('cam').style.display='none';else if(S.stream)$('cam').style.display='block'}
-function client(){if(!window.supabase)throw Error('Não carregou o serviço online. Confira a internet.');return S.db||(S.db=window.supabase.createClient(URL,KEY,{realtime:{params:{eventsPerSecond:30}}}))}
+function client(){if(!window.supabase)throw Error('Não carregou o serviço online. Confira a internet.');return S.db||(S.db=window.supabase.createClient(SUPA_URL,KEY,{realtime:{params:{eventsPerSecond:30}}}))}
 function say(event,payload){if(S.ch)S.ch.send({type:'broadcast',event,payload}).catch(()=>{})}
 function link(){const u=new URL(location.href);u.searchParams.set('room',S.room);return u.href}
 function roomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
