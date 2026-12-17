@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="REAL FIRE CAM: APOCALYPSE — protótipo experimental de mapeamento e sobrevivência.">
+<title>REAL FIRE CAM: APOCALYPSE</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#111923;--line:#263747;--cyan:#59e6ee;--red:#ff4968;--muted:#93a5b5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f2f7fb;font-family:system-ui,Arial,sans-serif}body{overflow:hidden}button{font:inherit;cursor:pointer}#app{height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));gap:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:var(--red)}.tag{font-size:9px;color:var(--cyan);border:1px solid #2d6470;border-radius:99px;padding:5px 8px;letter-spacing:1px}.screen{display:none;flex:1;min-height:0;overflow:auto}.screen.active{display:flex;flex-direction:column}.hero{margin:auto 0}.eyebrow{color:var(--red);font-size:10px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,9vw,54px);line-height:.98;margin:12px 0}.hero h1 span{color:var(--red)}.lead{color:#aab8c4;line-height:1.45;font-size:15px;max-width:560px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.card{background:linear-gradient(145deg,#172331,#101720);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:112px}.card b{display:block;color:var(--cyan);font-size:12px;margin-bottom:7px}.card p{margin:0;color:#a7b6c3;font-size:12px;line-height:1.35}.btn{border:1px solid #365265;background:#162532;color:#effaff;border-radius:9px;padding:13px 14px;font-weight:800;font-size:12px;letter-spacing:.4px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#061217}.btn.danger{border-color:#8b3447;background:#351824;color:#ffdce3}.btn:disabled{opacity:.4}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:11px;color:var(--muted);line-height:1.4;margin-top:12px}.stage{position:relative;flex:1;min-height:220px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#03070b}.stage video{width:100%;height:100%;object-fit:cover}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#02070b88,transparent 32%,transparent 65%,#02070bbb)}.cameraHint{position:absolute;z-index:2;top:12px;left:12px;right:12px;text-align:center;font-size:11px;text-shadow:0 2px 5px #000}.reticle{position:absolute;z-index:2;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid #dffcff;border-radius:50%;box-shadow:0 0 14px #59e6ee88}.reticle:before,.reticle:after{content:"";position:absolute;background:#dffcff}.reticle:before{width:1px;height:52px;left:50%;top:-9px}.reticle:after{height:1px;width:52px;top:50%;left:-9px}.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#07131ddd;border:1px solid var(--cyan);color:white;border-radius:7px;padding:5px 7px;font-size:10px;white-space:nowrap;pointer-events:none}.marker.window{border-color:#8ac7ff}.marker.wall{border-color:#ffc16c}.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.toolbar .btn{padding:11px 4px;font-size:10px}.sectionTitle{font-size:17px;font-weight:900;margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.list{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#111923;border-radius:99px;padding:6px 9px;color:#c9d5de;font-size:10px}.footer{display:flex;gap:8px}.footer>*{flex:1}.status{font-size:10px;color:var(--cyan);min-height:14px}.hidden{display:none!important}
+@media(max-height:650px){#app{gap:8px;padding-top:8px;padding-bottom:8px}.hero h1{font-size:32px}.cards{margin:12px 0}.card{min-height:85px;padding:10px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="brand">REAL FIRE CAM <span>/// APOCALYPSE</span></div><div class="tag">LABORATÓRIO • V0.1</div></header>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="eyebrow">PROTÓTIPO INDEPENDENTE</div>
+  <h1>SUA CASA.<br><span>SUA SOBREVIVÊNCIA.</span></h1>
+  <p class="lead">Estamos construindo um modo de sobrevivência zumbi que usa o ambiente real como cenário. Primeiro vamos validar câmera, orientação e marcação de entradas no seu celular.</p>
+  <div class="cards">
+   <div class="card"><b>01 / DEFESA</b><p>Fique em uma posição segura e proteja os acessos do ambiente.</p></div>
+   <div class="card"><b>02 / EXPLORAÇÃO</b><p>Mais adiante, vamos testar deslocamento com limites e alertas de segurança.</p></div>
+  </div>
+  <button id="begin" class="btn primary" style="width:100%">INICIAR TESTE DE MAPEAMENTO</button>
+  <p class="note">Nesta primeira etapa ainda não há zumbis nem detecção automática de paredes. Os marcadores são experimentais e servem para validar a orientação do aparelho.</p>
+ </div>
+</section>
+<section id="mapper" class="screen">
+ <div class="row"><div><div class="eyebrow">ETAPA 01 / MAPEAMENTO</div><h2 class="sectionTitle">Reconheça os acessos</h2></div><button id="closeCamera" class="btn">SAIR</button></div>
+ <div class="stage" id="stage">
+  <video id="camera" autoplay muted playsinline></video>
+  <div class="cameraHint" id="cameraHint">Aponte para uma porta ou janela e marque sua posição</div>
+  <div class="reticle"></div>
+ </div>
+ <div class="status" id="status">Aguardando câmera…</div>
+ <div class="toolbar">
+  <button class="btn" data-kind="door">＋ PORTA</button>
+  <button class="btn" data-kind="window">＋ JANELA</button>
+  <button class="btn" data-kind="wall">＋ PAREDE</button>
+ </div>
+ <div class="row"><span class="sectionTitle" style="font-size:13px">Pontos registrados</span><span id="count" class="pill">0 pontos</span></div>
+ <div id="markers" class="list"><span class="note">Nenhum ponto marcado ainda.</span></div>
+ <div class="footer"><button id="clear" class="btn danger">LIMPAR MAPA</button><button id="finish" class="btn primary">CONCLUIR ETAPA</button></div>
+ <p class="note">Dica: gire devagar e marque cada porta e janela. Não caminhe enquanto olha para a tela. Os pontos desta versão não representam ainda uma planta 3D nem garantem oclusão real.</p>
+</section>
+<section id="summary" class="screen">
+ <div class="hero">
+  <div class="eyebrow">MAPEAMENTO REGISTRADO</div>
+  <h1>PRIMEIRO<br><span>PASSO CONCLUÍDO.</span></h1>
+  <p class="lead" id="summaryText">Seu mapa experimental foi registrado nesta sessão.</p>
+  <div id="summaryList" class="list" style="margin:18px 0"></div>
+  <button id="again" class="btn primary" style="width:100%">VOLTAR AO MAPEAMENTO</button>
+  <p class="note">Próxima etapa de desenvolvimento: validar referências direcionais, depois criar um inimigo de teste que apareça em um ponto de entrada. Ainda não integramos nada à V1.</p>
+ </div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const screens=['home','mapper','summary'];
+let stream=null,orientation=null,points=[];
+const labels={door:'PORTA',window:'JANELA',wall:'PAREDE'};
+function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id))}
+function setStatus(t){$('status').textContent=t}
+function currentOrientation(e){if(typeof e.alpha==='number')orientation={alpha:e.alpha,beta:e.beta,gamma:e.gamma};}
+async function enableOrientation(){
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const result=await DeviceOrientationEvent.requestPermission();
+   if(result!=='granted')throw new Error('Permissão de orientação não concedida');
+  }
+  window.addEventListener('deviceorientation',currentOrientation,true);
+ }catch(e){setStatus('Orientação não liberada; os marcadores serão apenas registros manuais.');}
+}
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera não disponível neste navegador. Abra pelo Chrome usando HTTPS.');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  $('camera').srcObject=stream;
+  await $('camera').play();
+  setStatus('Câmera ativa. Gire devagar e marque portas, janelas e paredes.');
+ }catch(e){setStatus('Não foi possível abrir a câmera: '+e.message);}
+}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('camera').srcObject=null;window.removeEventListener('deviceorientation',currentOrientation,true);}
+function renderPoints(){
+ $('count').textContent=points.length+' ponto(s)';
+ $('markers').innerHTML='';
+ if(!points.length){$('markers').innerHTML='<span class="note">Nenhum ponto marcado ainda.</span>';return;}
+ points.forEach((p,i)=>{
+  const b=document.createElement('span');b.className='pill';b.textContent=(i+1)+'. '+labels[p.kind]+(p.heading===null?' • direção indisponível':' • direção '+Math.round(p.heading)+'°');$('markers').appendChild(b);
+ });
+ document.querySelectorAll('.marker').forEach(x=>x.remove());
+}
+function mark(kind){
+ const heading=orientation&&Number.isFinite(orientation.alpha)?orientation.alpha:null;
+ const point={kind,heading,createdAt:Date.now()};
+ points.push(point);
+ const el=document.createElement('div');el.className='marker '+kind;el.textContent=labels[kind];
+ // Visualização temporária no centro da câmera: ainda não é âncora espacial persistente.
+ el.style.left='50%';el.style.top='50%';$('stage').appendChild(el);
+ renderPoints();
+ setStatus(heading===null?'Ponto registrado; sensor de orientação indisponível.':'Ponto registrado na direção aproximada de '+Math.round(heading)+'°.');
+}
+$('begin').addEventListener('click',async()=>{show('mapper');await enableOrientation();await startCamera();});
+$('closeCamera').addEventListener('click',()=>{stopCamera();show('home');});
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>mark(b.dataset.kind)));
+$('clear').addEventListener('click',()=>{points=[];renderPoints();setStatus('Mapa limpo.');});
+$('finish').addEventListener('click',()=>{stopCamera();$('summaryText').textContent='Você registrou '+points.length+' ponto(s) no mapa experimental.';$('summaryList').innerHTML='';points.forEach(p=>{const x=document.createElement('span');x.className='pill';x.textContent=labels[p.kind]+(p.heading===null?'':' • '+Math.round(p.heading)+'°');$('summaryList').appendChild(x)});show('summary');});
+$('again').addEventListener('click',()=>{renderPoints();show('mapper');startCamera();});
+window.addEventListener('pagehide',stopCamera);
+</script>
+</body></html>
