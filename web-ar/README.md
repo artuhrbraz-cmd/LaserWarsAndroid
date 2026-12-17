@@ -27,3 +27,10 @@ Esta versão ainda não é AR espacial compartilhada com âncoras 3D. O MoveNet 
 
 ## Publicação
 O site deve ser servido por HTTPS. A chave Supabase usada no navegador é uma chave publishable; nunca inserir service_role ou segredos no cliente.
+
+
+## Mapeamento de inimigos e validação de disparos
+
+A versão atual tenta associar cada pose detectada pelo MoveNet a um jogador online usando a posição GPS e o rumo da câmera: a posição horizontal da pessoa na imagem é comparada ao rumo geográfico dos jogadores conectados. O disparo só é enviado quando existe um jogador correspondente mapeado na mira. O receptor valida novamente o identificador do alvo, a idade do disparo, a distância e o ângulo entre a posição do atirador e o alvo, além da precisão GPS informada pelos dois aparelhos. O intervalo de disparo agora acompanha a arma equipada (Pulse Rifle, Rapid Blaster ou Heavy Laser), e a munição esgotada interrompe o disparo contínuo.
+
+**Limitações:** o mapeamento depende de GPS com precisão razoável e da bússola do aparelho; em ambientes internos, GPS impreciso pode impedir a identificação. MoveNet detecta poses, mas não reconhece identidade visual, rosto ou nome do jogador. Portanto, esta é uma associação geométrica entre pessoa na câmera e jogador online, não reconhecimento biométrico nem colisão 3D. Para partidas confiáveis em ambientes fechados ou com vários jogadores próximos, será necessário adicionar um marcador visual exclusivo por jogador (por exemplo, um código/placa visível no peito) e associá-lo ao ID da sala. A validação ainda ocorre nos clientes via Realtime Broadcast, não em um servidor autoritativo anti-trapaça.
