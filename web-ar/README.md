@@ -21,6 +21,13 @@ Jogo experimental de laser tag para navegador mobile. A versão web não exige A
 - Ao sair da sala, timers, disparo, câmera, detector e dados da rodada são limpos.
 - O indicador de conexão volta para OFFLINE ao sair, em vez de mostrar ONLINE sem uma sala conectada.
 
+## Identificação visual por cor (protótipo)
+- Ao entrar na sala, cada jogador escolhe uma cor da roupa entre vermelho, azul, verde, amarelo, roxo e laranja.
+- A cor é compartilhada pela presença do jogador e a câmera analisa localmente uma região estimada do tronco das pessoas detectadas pelo MoveNet.
+- A associação visual não depende de GPS ou bússola. O processamento é local e não envia imagens ao Supabase.
+- Para melhores resultados, use uma peça ou faixa grande, lisa e bem iluminada na cor escolhida. Cada participante deve usar uma cor diferente. Estampas, iluminação, distância, oclusão e cores parecidas podem causar falhas.
+- A seleção é uma configuração declarada pelo jogador; o jogo não verifica automaticamente se a roupa realmente tem aquela cor.
+
 ## Limitações que ainda precisam ser resolvidas para uma versão confiável
 - MoveNet estima articulações e pose; não identifica a identidade de uma pessoa filmada.
 - A associação da pessoa na câmera a um jogador conectado é uma estimativa baseada em GPS e direção da bússola. Exige GPS com precisão razoável e pode falhar em ambientes internos, locais próximos ou aparelhos sem bússola confiável.
