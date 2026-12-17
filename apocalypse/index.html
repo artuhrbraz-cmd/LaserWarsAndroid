@@ -66,7 +66,7 @@
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const screens=['home','mapper','summary'];
+const screens=['home','mapper','summary','threat'];
 let stream=null,orientation=null,points=[],threatStream=null,simulationTimer=null;
 const labels={door:'PORTA',window:'JANELA',wall:'PAREDE'};
 function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id))}
