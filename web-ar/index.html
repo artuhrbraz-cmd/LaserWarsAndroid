@@ -13,9 +13,9 @@
 </style>
 <script>
 (()=>{let gotSensor=false,manualHeading=0,lastX=null,drag=false,manualMode=false;
-const mark=e=>{if(Number.isFinite(e.webkitCompassHeading)||Number.isFinite(e.alpha))gotSensor=true};
+const mark=e=>{if(!e.manualFake&&(Number.isFinite(e.webkitCompassHeading)||Number.isFinite(e.alpha)))gotSensor=true};
 addEventListener('deviceorientation',mark,true);addEventListener('deviceorientationabsolute',mark,true);
-function fake(){const e=new Event('deviceorientation');Object.defineProperties(e,{alpha:{value:(360-manualHeading+360)%360},beta:{value:90},absolute:{value:true}});dispatchEvent(e)}
+function fake(){const e=new Event('deviceorientation');Object.defineProperties(e,{alpha:{value:(360-manualHeading+360)%360},beta:{value:90},absolute:{value:true},manualFake:{value:true}});dispatchEvent(e)}
 setTimeout(()=>{const readout=document.getElementById('heading');if(gotSensor||(readout&&readout.textContent!=='--°'))return;manualMode=true;
 const hint=document.createElement('div');hint.id='manualAimHint';hint.innerHTML='<b>MIRA MANUAL</b> · arraste o dedo pela tela para girar a mira. Para começar, todos devem apontar os celulares na mesma direção.';document.getElementById('game').appendChild(hint);
 const showHint=()=>{hint.style.display='block'};const hideHint=()=>{hint.style.display='none'};
