@@ -30,7 +30,7 @@ html,body{width:100%;height:100%;height:100dvh;overscroll-behavior:none;touch-ac
 #nav{display:none!important}
 @media(orientation:portrait){.portrait{display:flex}}
 @media(orientation:landscape) and (max-height:430px){.gamehud .hud{padding:4px 6px}.gamehud .hud b{font-size:12px}.reload{width:62px;height:62px}.fire{width:70px;height:70px}.bottom .weapon{bottom:8px}}
-\n/* Ajustes de viewport mobile, modal e HUD */\nhtml,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden}\n#app{height:100vh;height:100dvh;min-height:0}\n#game{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none}\n#cam{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover}\n#game .gamehud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right))}\n#game .bottom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n#game .fire,#game .reload{touch-action:none}\n@media(orientation:landscape){.color-options{grid-template-columns:repeat(4,minmax(0,1fr))}.modal{width:min(94vw,680px)}.color-help{margin:8px 0}}\n@media(orientation:portrait){.modalback{align-items:center}.modal{width:min(100%,420px)}.color-options{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-height:500px){.modalback{padding:5px}.modal{max-height:calc(100dvh - 10px);padding:9px 12px}.modal .eyebrow{font-size:8px}.modal h3{font-size:16px;margin:4px 0}.color-help{font-size:12px;margin:5px 0}.color-options{gap:5px;margin:7px 0}.color-choice{min-height:36px;padding:5px}.color-dot{width:19px;height:19px}.color-actions .btn{min-height:34px;padding:6px}}\n.inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.battle-item{background:#101f2d;border:1px solid #294758;border-radius:9px;padding:10px;color:#effaff;text-align:left;font:700 10px Orbitron}.battle-item.active{border:2px solid var(--c);background:#153044}.battle-item small{display:block;color:#9bb0bd;font:600 11px Rajdhani;margin-top:5px}.weapon-view{position:absolute;z-index:3;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(48vw,520px);height:min(45vh,340px);object-fit:contain;object-position:center bottom;pointer-events:none;background:transparent;filter:drop-shadow(0 8px 12px #000d);opacity:1}.weapon-view[hidden]{display:none}.body-boxes{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.body-box{position:absolute;opacity:0;border:1px solid #35eaffaa;background:#35eaff12;border-radius:5px;pointer-events:none}.body-box.active{opacity:0;border:2px solid #ff3158;background:#ff315822}.body-box span{position:absolute;left:0;top:-15px;font:700 9px Orbitron;color:#bffaff;text-shadow:0 1px 3px #000;white-space:nowrap}.body-box.active span{color:#ff9bad}/* RFC: arma em primeira pessoa centralizada e mira mais precisa */
+\n/* Ajustes de viewport mobile, modal e HUD */\nhtml,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden}\n#app{height:100vh;height:100dvh;min-height:0}\n#game{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none}\n#cam{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover}\n#game .gamehud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right))}\n#game .bottom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n#game .fire,#game .reload{touch-action:none}\n@media(orientation:landscape){.color-options{grid-template-columns:repeat(4,minmax(0,1fr))}.modal{width:min(94vw,680px)}.color-help{margin:8px 0}}\n@media(orientation:portrait){.modalback{align-items:center}.modal{width:min(100%,420px)}.color-options{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-height:500px){.modalback{padding:5px}.modal{max-height:calc(100dvh - 10px);padding:9px 12px}.modal .eyebrow{font-size:8px}.modal h3{font-size:16px;margin:4px 0}.color-help{font-size:12px;margin:5px 0}.color-options{gap:5px;margin:7px 0}.color-choice{min-height:36px;padding:5px}.color-dot{width:19px;height:19px}.color-actions .btn{min-height:34px;padding:6px}}\n.inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.battle-item{background:#101f2d;border:1px solid #294758;border-radius:9px;padding:10px;color:#effaff;text-align:left;font:700 10px Orbitron}.battle-item.active{border:2px solid var(--c);background:#153044}.battle-item small{display:block;color:#9bb0bd;font:600 11px Rajdhani;margin-top:5px}.weapon-view{position:absolute;z-index:3;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(48vw,520px);height:min(45vh,340px);object-fit:contain;object-position:center bottom;pointer-events:none;background:transparent;filter:drop-shadow(0 8px 12px #000d);opacity:1}.weapon-view[hidden]{display:none}.body-boxes{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.body-box{position:absolute;opacity:1;border:2px solid #35eaff;background:#35eaff18;border-radius:5px;pointer-events:none;box-shadow:0 0 12px #35eaff66}.body-box.active{opacity:1;border:2px solid #ff3158;background:#ff315822;box-shadow:0 0 14px #ff315888}.body-box span{position:absolute;left:0;top:-15px;font:700 9px Orbitron;color:#bffaff;text-shadow:0 1px 3px #000;white-space:nowrap}.body-box.active span{color:#ff9bad}/* RFC: arma em primeira pessoa centralizada e mira mais precisa */
 .weapon-view{left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(48vw,520px)!important;height:min(45vh,340px)!important;object-fit:contain!important;object-position:center bottom!important;background:transparent!important}
 </style></head><body>
 <video id="cam" autoplay muted playsinline></video><div class="shade" id="shade"></div><div class="damage" id="damage"></div><div class="vignette" id="vignette"></div>
@@ -186,7 +186,7 @@ async function visionLoop(){
  S.visionBusy=true;
  try{
   const predictions=await S.personDetector.detect(video,8);
-  const people=predictions.filter(p=>p.class==="person"&&p.score>=.22&&p.bbox&&p.bbox[2]>=12&&p.bbox[3]>=20)
+  const people=predictions.filter(p=>p.class==="person"&&p.score>=.18&&p.bbox&&p.bbox[2]>=10&&p.bbox[3]>=16)
    .map(p=>({x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],score:p.score}));
   let chosen=null;
   if(S.personTracker&&people.length){
@@ -200,12 +200,16 @@ async function visionLoop(){
    chosen=people.sort((a,b)=>(b.w*b.h*b.score)-(a.w*a.h*a.score))[0];
   }
   const enemy=[...S.players.values()].find(p=>p.id!==S.id)||null;
-  if(chosen&&enemy){
+  if(chosen){
    const prev=S.personTracker;
    S.personTracker=prev?{x:prev.x*.35+chosen.x*.65,y:prev.y*.35+chosen.y*.65,w:prev.w*.35+chosen.w*.65,h:prev.h*.35+chosen.h*.65}:chosen;
    const b=S.personTracker,w=video.videoWidth,h=video.videoHeight;
    const a=screenPoint(b.x,b.y,w,h),z=screenPoint(b.x+b.w,b.y+b.h,w,h);
-   const left=Math.min(a.x,z.x),right=Math.max(a.x,z.x),top=Math.min(a.y,z.y),bottom=Math.max(a.y,z.y);
+   const left=Math.max(0,Math.min(a.x,z.x)),right=Math.min(innerWidth,Math.max(a.x,z.x)),top=Math.max(0,Math.min(a.y,z.y)),bottom=Math.min(innerHeight,Math.max(a.y,z.y));
+   const layer=$("bodyBoxes");layer.innerHTML="";
+   const box=document.createElement("div");box.className="body-box active";
+   box.style.left=left+"px";box.style.top=top+"px";box.style.width=Math.max(0,right-left)+"px";box.style.height=Math.max(0,bottom-top)+"px";
+   const tag=document.createElement("span");tag.textContent="PESSOA DETECTADA";box.appendChild(tag);layer.appendChild(box);
    const cx=innerWidth/2,cy=innerHeight/2;
    const inside=cx>=left&&cx<=right&&cy>=top&&cy<=bottom;
    const nx=Math.max(0,Math.min(1,(cx-left)/Math.max(1,right-left)));
@@ -217,15 +221,15 @@ async function visionLoop(){
    else if(nx>.78)zone="BRAÇO DIREITO";
    S.targetFrames=inside?(S.targetFrames||0)+1:0;
    S.lastPoseAt=Date.now();
-   S.personInCrosshair=S.targetFrames>=2;
+   S.personInCrosshair=S.targetFrames>=2&&!!enemy;
    S.currentTargetId=S.personInCrosshair?enemy.id:null;
-   S.currentTargetName=enemy.name||"";
+   S.currentTargetName=enemy?.name||"";
    S.poseZone=zone;S.poseScore=chosen.score;
-   $("aim").textContent=S.personInCrosshair?"MIRA CONFIRMADA · ALVO NO CENTRO":inside?"CONFIRMANDO ALVO…":"ALVO RASTREADO · MIRE NELE";
+   $("aim").textContent=S.personInCrosshair?"ALVO NA MIRA · PODE ATIRAR":inside?"PESSOA NA MIRA · CONFIRMANDO":"PESSOA IDENTIFICADA · MIRE NELA";
   }else{
    S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;S.currentTargetName="";
-   if(!people.length)S.personTracker=null;
-   $("aim").textContent=people.length?"PESSOA DETECTADA · AGUARDANDO JOGADOR":"PESSOA NÃO DETECTADA";
+   S.personTracker=null;$("bodyBoxes").innerHTML="";
+   $("aim").textContent="PROCURANDO UMA PESSOA…";
   }
  }catch(e){
   S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;
