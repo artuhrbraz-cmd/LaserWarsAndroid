@@ -45,6 +45,7 @@ html,body{width:100%;height:100%;height:100dvh;overscroll-behavior:none;touch-ac
 <div class="modalback" id="colorPicker"><div class="modal"><div class="eyebrow">IDENTIFICAÇÃO DE JOGADOR</div><h3 style="color:var(--c)">ESCOLHA SUA COR</h3><p class="color-help">Toque na cor que corresponde à parte mais visível da sua roupa. Cada jogador precisa usar uma cor diferente.</p><div class="color-options" id="colorOptions"><button class="color-choice" data-color="0"><span class="color-dot" style="background:#ff3030"></span>VERMELHO</button><button class="color-choice" data-color="1"><span class="color-dot" style="background:#168bff"></span>AZUL</button><button class="color-choice" data-color="2"><span class="color-dot" style="background:#23d160"></span>VERDE</button><button class="color-choice" data-color="3"><span class="color-dot" style="background:#ffd400"></span>AMARELO</button><button class="color-choice" data-color="4"><span class="color-dot" style="background:#b45cff"></span>ROXO</button><button class="color-choice" data-color="5"><span class="color-dot" style="background:#ff7a18"></span>LARANJA</button><button class="color-choice" data-color="6"><span class="color-dot" style="background:#f5f5f5;border-color:#8b9aaa"></span>BRANCO</button><button class="color-choice" data-color="7"><span class="color-dot" style="background:#181818;border-color:#8b9aaa"></span>PRETO</button></div><div class="color-actions"><button class="btn ghost" id="cancelColor">CANCELAR</button><button class="btn primary" id="confirmColor" disabled>CONFIRMAR</button></div></div></div><div class="modalback" id="battleInventory"><div class="modal"><div class="eyebrow">ARSENAL DE COMBATE</div><h3>INVENTÁRIO</h3><p class="color-help">Escolha sua arma durante a partida.</p><div id="battleWeapons" class="inventory"></div><div class="divider">CRÉDITOS: <b id="coinBalance">0</b></div><div id="upgradeInfo" class="color-help"></div><div class="color-actions"><button class="btn ghost" id="buyMagazine">CARREGADOR +25% · 100</button><button class="btn primary" id="closeInventory">VOLTAR À PARTIDA</button></div></div></div><div class="modalback" id="death"><div class="modal"><div class="eyebrow">SINAL PERDIDO</div><h3>VOCÊ FOI ELIMINADO</h3><p>Seu dano chegou a 100%. Aguarde a próxima rodada.</p><button class="btn primary full" id="respawn">RENASCER</button></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 (()=>{'use strict';
@@ -153,50 +154,83 @@ async function applyServerHit(envelope){const p=await verifyServerEnvelope(envel
 function renderDamage(){let d=Math.min(100,S.damage);$('damageText').textContent=Math.round(d)+'%';$('damageBar').style.width=d+'%';$('damage').style.opacity=(d/100*.72).toFixed(2);$('vignette').style.boxShadow='inset 0 0 '+(d*1.5)+'px '+(d*.45)+'px rgba(255,15,52,'+(d/100*.9)+')'}
 function die(by,zone){if(S.dead)return;soundFx("death");S.dead=true;S.active=false;clearInterval(S.fire);S.fire=null;$('death').classList.add('show');feed('ELIMINADO POR '+by)}
 function draw(){const layer=$('targets');layer.innerHTML='';if(!S.gps||S.heading===null)return;S.players.forEach(p=>{if(!p.pos||p.id===S.id)return;let d=dist(S.gps,p.pos),a=delta(bearing(S.gps,p.pos),S.heading);if(Math.abs(a)>65||d>120)return;let e=document.createElement('div');e.className='target';e.style.left=(50+a/65*42)+'%';e.style.top='48%';e.dataset.player=p.id;e.innerHTML=(S.names?esc(p.name||'JOGADOR'):'ALVO')+'<small>'+Math.round(d)+' m</small>';layer.appendChild(e)})}
-async function loadVision(){try{if(S.vision){visionLoop();return}if(!window.poseDetection||!window.tf)throw Error("Biblioteca de pose indisponível");await tf.ready();S.vision=await poseDetection.createDetector(poseDetection.SupportedModels.MoveNet,{modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,enableSmoothing:true});feed("RASTREAMENTO CORPORAL ATIVO");visionLoop()}catch(e){S.vision=null;toast("Não foi possível carregar o rastreamento corporal neste aparelho.");$("aim").textContent="RASTREAMENTO INDISPONÍVEL"}}
-function bodyParts(pose){
- const k={};for(const p of pose.keypoints||[])if((p.score||0)>=.06)k[p.name]=p;
- const valid=(...a)=>a.filter(Boolean),avg=a=>({x:a.reduce((n,p)=>n+p.x,0)/a.length,y:a.reduce((n,p)=>n+p.y,0)/a.length});
- const sw=k.left_shoulder&&k.right_shoulder?Math.hypot(k.left_shoulder.x-k.right_shoulder.x,k.left_shoulder.y-k.right_shoulder.y):90,thick=Math.max(13,Math.min(34,sw*.13)),parts=[];
- const head=valid(k.nose,k.left_eye,k.right_eye,k.left_ear,k.right_ear);
- if(head.length>=2){const p=avg(head);parts.push({name:'CABEÇA',type:'circle',x:p.x,y:p.y,r:Math.max(16,Math.min(48,sw*.24)),score:head.reduce((n,q)=>n+q.score,0)/head.length,priority:5})}
- const sh=valid(k.left_shoulder,k.right_shoulder),hp=valid(k.left_hip,k.right_hip);
- if(sh.length+hp.length>=3){const q=valid(...sh,...hp);parts.push({name:'TRONCO',type:'rect',x1:Math.min(...q.map(p=>p.x))-sw*.12,y1:Math.min(...q.map(p=>p.y))-sw*.10,x2:Math.max(...q.map(p=>p.x))+sw*.12,y2:Math.max(...q.map(p=>p.y))+sw*.10,score:q.reduce((n,p)=>n+p.score,0)/q.length,priority:2})}
- const limb=(name,a,b)=>{if(a&&b)parts.push({name,type:'segment',x1:a.x,y1:a.y,x2:b.x,y2:b.y,r:thick,score:(a.score+b.score)/2,priority:3})};
- limb('BRAÇO ESQUERDO',k.left_shoulder,k.left_elbow);limb('BRAÇO ESQUERDO',k.left_elbow,k.left_wrist);limb('BRAÇO DIREITO',k.right_shoulder,k.right_elbow);limb('BRAÇO DIREITO',k.right_elbow,k.right_wrist);limb('PERNA ESQUERDA',k.left_hip,k.left_knee);limb('PERNA ESQUERDA',k.left_knee,k.left_ankle);limb('PERNA DIREITA',k.right_hip,k.right_knee);limb('PERNA DIREITA',k.right_knee,k.right_ankle);
- return parts;
+async function loadVision(){
+ try{
+  if(S.personDetector){visionLoop();return}
+  if(!window.cocoSsd||!window.tf)throw Error("Detector de pessoas indisponível");
+  await tf.ready();
+  S.personDetector=await cocoSsd.load({base:'lite_mobilenet_v2'});
+  S.personTracker=null;S.targetFrames=0;
+  feed("RASTREAMENTO DE PESSOAS ATIVO");
+  visionLoop();
+ }catch(e){
+  S.personDetector=null;
+  toast("Não foi possível iniciar a detecção de pessoas neste aparelho.");
+  $("aim").textContent="DETECTOR INDISPONÍVEL";
+ }
 }
-function screenPoint(x,y,w,h){const scale=Math.max(innerWidth/w,innerHeight/h),vw=w*scale,vh=h*scale,px=x*scale-(vw-innerWidth)/2,py=y*scale-(vh-innerHeight)/2;return{x:innerWidth/2+(px-innerWidth/2)*(S.zoom||1),y:innerHeight/2+(py-innerHeight/2)*(S.zoom||1)}}
-function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;if(!l)return Math.hypot(p.x-a.x,p.y-a.y);const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
-function drawBodyBoxes(parts,w,h){const center={x:innerWidth/2,y:innerHeight/2},hits=[];for(const p of parts){let yes=false;if(p.type==='circle'){const q=screenPoint(p.x,p.y,w,h),e=screenPoint(p.x+p.r,p.y,w,h);yes=Math.hypot(center.x-q.x,center.y-q.y)<=Math.max(5,Math.abs(e.x-q.x)*.82)}else if(p.type==='rect'){const a=screenPoint(p.x1,p.y1,w,h),b=screenPoint(p.x2,p.y2,w,h),mx=0,my=0;yes=center.x>=a.x-mx&&center.x<=b.x+mx&&center.y>=a.y-my&&center.y<=b.y+my}else if(p.type==='segment'){const a=screenPoint(p.x1,p.y1,w,h),b=screenPoint(p.x2,p.y2,w,h),e=screenPoint(p.x1+p.r,p.y1,w,h);yes=pointSegmentDistance(center,a,b)<=Math.max(6,Math.abs(e.x-a.x)*.38)}if(yes)hits.push(p)}hits.sort((a,b)=>b.priority-a.priority||(b.score||0)-(a.score||0));return hits[0]||null}
+function screenPoint(x,y,w,h){
+ const scale=Math.max(innerWidth/w,innerHeight/h),vw=w*scale,vh=h*scale;
+ const px=x*scale-(vw-innerWidth)/2,py=y*scale-(vh-innerHeight)/2;
+ return{x:innerWidth/2+(px-innerWidth/2)*(S.zoom||1),y:innerHeight/2+(py-innerHeight/2)*(S.zoom||1)};
+}
+function boxIoU(a,b){
+ const x1=Math.max(a.x,b.x),y1=Math.max(a.y,b.y),x2=Math.min(a.x+a.w,b.x+b.w),y2=Math.min(a.y+a.h,b.y+b.h);
+ const inter=Math.max(0,x2-x1)*Math.max(0,y2-y1),union=a.w*a.h+b.w*b.h-inter;
+ return union>0?inter/union:0;
+}
 async function visionLoop(){
- if(!S.active||!S.vision||S.visionBusy){if(S.active)setTimeout(visionLoop,180);return}
- const v=$('cam');if(v.readyState<2){setTimeout(visionLoop,180);return}
+ if(!S.active||!S.personDetector||S.visionBusy){if(S.active)setTimeout(visionLoop,180);return}
+ const video=$("cam");
+ if(video.readyState<2||!video.videoWidth){setTimeout(visionLoop,180);return}
  S.visionBusy=true;
  try{
-  const poses=await S.vision.estimatePoses(v,{maxPoses:5,flipHorizontal:false}),w=v.videoWidth||1,h=v.videoHeight||1;
-  const center={x:innerWidth/2,y:innerHeight/2},candidates=[];
-  for(const pose of poses){
-   const points=(pose.keypoints||[]).filter(k=>(k.score||0)>=.10);if(points.length<4)continue;
-   const quality=points.reduce((n,k)=>n+k.score,0)/points.length;if(quality<.12)continue;
-   const xs=points.map(k=>k.x),ys=points.map(k=>k.y),x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys);
-   const padX=Math.max(12,(x2-x1)*.18),padY=Math.max(16,(y2-y1)*.10);
-   const a=screenPoint(x1-padX,y1-padY,w,h),b=screenPoint(x2+padX,y2+padY,w,h);
-   const left=Math.min(a.x,b.x),right=Math.max(a.x,b.x),top=Math.min(a.y,b.y),bottom=Math.max(a.y,b.y);
-   const inside=center.x>=left&&center.x<=right&&center.y>=top&&center.y<=bottom;
-   candidates.push({inside,quality,area:(right-left)*(bottom-top)});
+  const predictions=await S.personDetector.detect(video,8);
+  const people=predictions.filter(p=>p.class==="person"&&p.score>=.35&&p.bbox&&p.bbox[2]>=24&&p.bbox[3]>=48)
+   .map(p=>({x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],score:p.score}));
+  let chosen=null;
+  if(S.personTracker&&people.length){
+   const prev=S.personTracker,cx=prev.x+prev.w/2,cy=prev.y+prev.h/2;
+   chosen=people.map(p=>{
+    const pcx=p.x+p.w/2,pcy=p.y+p.h/2,dist=Math.hypot(pcx-cx,pcy-cy);
+    return {...p,trackScore:boxIoU(prev,p)*2-dist/Math.max(video.videoWidth,video.videoHeight)};
+   }).sort((a,b)=>b.trackScore-a.trackScore)[0];
+   if(chosen&&Math.hypot(chosen.x+chosen.w/2-cx,chosen.y+chosen.h/2-cy)>Math.max(video.videoWidth,video.videoHeight)*.42)chosen=null;
+  }else if(people.length){
+   chosen=people.sort((a,b)=>(b.w*b.h*b.score)-(a.w*a.h*a.score))[0];
   }
-  const target=candidates.filter(x=>x.inside).sort((a,b)=>b.quality-a.quality)[0]||null;
   const enemy=[...S.players.values()].find(p=>p.id!==S.id)||null;
-  if(target&&enemy){S.targetFrames=(S.targetFrames||0)+1;S.lastPoseAt=Date.now();S.personInCrosshair=S.targetFrames>=2;S.currentTargetId=S.personInCrosshair?enemy.id:null;S.currentTargetName=enemy.name||'';S.poseZone='TRONCO';S.poseScore=target.quality;$('aim').textContent=S.personInCrosshair?'MIRA CONFIRMADA · ALVO NO CENTRO':'CONFIRMANDO ALVO…'}
-  else{S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;S.currentTargetName='';$('aim').textContent=candidates.length?'MOVA A MIRA SOBRE O ADVERSÁRIO':'PESSOA NÃO DETECTADA'}
- }catch(e){S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;$('aim').textContent='RASTREAMENTO INSTÁVEL'}
- finally{S.visionBusy=false;if(S.active)setTimeout(visionLoop,90)}
+  if(chosen&&enemy){
+   const prev=S.personTracker;
+   S.personTracker=prev?{x:prev.x*.35+chosen.x*.65,y:prev.y*.35+chosen.y*.65,w:prev.w*.35+chosen.w*.65,h:prev.h*.35+chosen.h*.65}:chosen;
+   const b=S.personTracker,w=video.videoWidth,h=video.videoHeight;
+   const a=screenPoint(b.x,b.y,w,h),z=screenPoint(b.x+b.w,b.y+b.h,w,h);
+   const left=Math.min(a.x,z.x),right=Math.max(a.x,z.x),top=Math.min(a.y,z.y),bottom=Math.max(a.y,z.y);
+   const cx=innerWidth/2,cy=innerHeight/2;
+   const inside=cx>=left&&cx<=right&&cy>=top&&cy<=bottom;
+   S.targetFrames=inside?(S.targetFrames||0)+1:0;
+   S.lastPoseAt=Date.now();
+   S.personInCrosshair=S.targetFrames>=2;
+   S.currentTargetId=S.personInCrosshair?enemy.id:null;
+   S.currentTargetName=enemy.name||"";
+   S.poseZone="TRONCO";S.poseScore=chosen.score;
+   $("aim").textContent=S.personInCrosshair?"MIRA CONFIRMADA · ALVO NO CENTRO":inside?"CONFIRMANDO ALVO…":"ALVO RASTREADO · MIRE NELE";
+  }else{
+   S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;S.currentTargetName="";
+   if(!people.length)S.personTracker=null;
+   $("aim").textContent=people.length?"PESSOA DETECTADA · AGUARDANDO JOGADOR":"PESSOA NÃO DETECTADA";
+  }
+ }catch(e){
+  S.targetFrames=0;S.personInCrosshair=false;S.currentTargetId=null;
+  $("aim").textContent="RASTREAMENTO INSTÁVEL";
+ }finally{
+  S.visionBusy=false;if(S.active)setTimeout(visionLoop,110);
+ }
 }
 function chooseEnemy(){return S.currentTargetId?S.players.get(S.currentTargetId)||null:null}
 function reload(){if(!S.active||S.dead||S.reloading||S.ammo===S.maxAmmo)return;soundFx('reload');S.reloading=true;$('reload').disabled=true;$('reload').innerHTML='<b>…</b>RECARREGANDO';stopFiring();const wait=S.weapon==='Rifle de Precisão'?1900:1300;setTimeout(async()=>{try{const r=await serverApi('reload');S.ammo=r.ammo;S.maxAmmo=r.maxAmmo;$('ammo').textContent=S.ammo+' / '+S.maxAmmo;toast('Carregador completo')}catch(e){toast('Recarga recusada pelo servidor: '+e.message)}finally{S.reloading=false;$('reload').disabled=false;$('reload').innerHTML='<b>↻</b>RECARREGAR'}},wait)}
 function feed(t){const box=$('feed'),e=document.createElement('div');e.textContent=t;box.prepend(e);while(box.children.length>4)box.lastChild.remove();setTimeout(()=>e.remove(),4500)}
-function leave(){if(S.roomToken)serverApi('leave').catch(()=>{});removeEventListener('deviceorientation',orientation,true);removeEventListener('deviceorientationabsolute',orientation,true);S.entering=false;$('create').disabled=false;$('join').disabled=false;S.cameraPromise=null;S.fullscreenPromise=null;clearInterval(S.fire);S.fire=null;clearInterval(S.timer);S.timer=null;if(S.ch){say('close',{});S.ch.untrack();S.ch.unsubscribe();S.ch=null}S.stream?.getTracks().forEach(t=>t.stop());S.stream=null;setZoom(1);S.vision?.dispose?.();S.vision=null;S.personInCrosshair=false;S.currentTargetId=null;$('bodyBoxes').innerHTML='';$('cam').srcObject=null;$('cam').style.display='none';$('shade').style.display='none';if(S.watch!==null)navigator.geolocation?.clearWatch(S.watch);S.watch=null;S.active=false;S.host=false;S.players.clear();S.room='';S.roomToken=null;S.heading=null;S.gps=null;S.dead=false;S.reloading=false;S.weaponDisabledUntil=0;clearTimeout(S.weaponDisableTimer);$('weaponStatus').textContent='';$('death').classList.remove('show');$('damage').style.opacity='0';$('vignette').style.boxShadow='inset 0 0 0 0 transparent';history.replaceState({},'',location.pathname);net('OFFLINE',false);show('home')}
+function leave(){if(S.roomToken)serverApi('leave').catch(()=>{});removeEventListener('deviceorientation',orientation,true);removeEventListener('deviceorientationabsolute',orientation,true);S.entering=false;$('create').disabled=false;$('join').disabled=false;S.cameraPromise=null;S.fullscreenPromise=null;clearInterval(S.fire);S.fire=null;clearInterval(S.timer);S.timer=null;if(S.ch){say('close',{});S.ch.untrack();S.ch.unsubscribe();S.ch=null}S.stream?.getTracks().forEach(t=>t.stop());S.stream=null;setZoom(1);S.vision?.dispose?.();S.vision=null;S.personDetector?.dispose?.();S.personDetector=null;S.personTracker=null;S.personInCrosshair=false;S.currentTargetId=null;$('bodyBoxes').innerHTML='';$('cam').srcObject=null;$('cam').style.display='none';$('shade').style.display='none';if(S.watch!==null)navigator.geolocation?.clearWatch(S.watch);S.watch=null;S.active=false;S.host=false;S.players.clear();S.room='';S.roomToken=null;S.heading=null;S.gps=null;S.dead=false;S.reloading=false;S.weaponDisabledUntil=0;clearTimeout(S.weaponDisableTimer);$('weaponStatus').textContent='';$('death').classList.remove('show');$('damage').style.opacity='0';$('vignette').style.boxShadow='inset 0 0 0 0 transparent';history.replaceState({},'',location.pathname);net('OFFLINE',false);show('home')}
 $('create').onclick=()=>enter(true,null);$('join').onclick=()=>{const code=$('roomInput').value.trim().toUpperCase();if(!code)return toast('Digite o código da sala.');enter(false,code)};$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Real Fire Cam',text:'Entre na minha sala!',url:link()});else{await navigator.clipboard.writeText(link());toast('Link copiado!')}}catch(e){if(e.name!=='AbortError')toast('Não foi possível compartilhar.')}};
 $('start').onclick=()=>begin(true);$('leave').onclick=leave;$('openInventory').onclick=openBattleInventory;$('closeInventory').onclick=closeBattleInventory;$('battleInventory').addEventListener('click',e=>{if(e.target===$('battleInventory'))closeBattleInventory()});$('buyMagazine').onclick=()=>{if(S.coins<100)return toast('Moedas insuficientes.');const extra=Math.max(1,Math.round(WEAPONS[S.weapon].ammo*.25));if((S.magazineUpgrades[S.weapon]||0)>=30)return toast('Melhoria máxima atingida.');S.coins-=100;S.magazineUpgrades[S.weapon]=(S.magazineUpgrades[S.weapon]||0)+extra;put('coins',S.coins);put('magazineUpgrades',S.magazineUpgrades);setWeapon(S.weapon,false);updateInventoryUI();toast('Carregador melhorado! +'+extra+' tiros')};$('scopeToggle').onclick=()=>{if(S.weapon==='Rifle de Precisão')setZoom(S.zoom>1?1:2)};$('gameMenu').onclick=()=>{if(confirm('Sair da partida?'))leave()};$('respawn').onclick=async()=>{try{await serverApi('respawn');S.dead=false;S.damage=0;S.lastHit=0;S.active=true;S.start=Date.now();setWeapon(S.weapon,false);renderDamage();$('death').classList.remove('show');loadVision();toast('Você voltou à partida!')}catch(e){toast('O servidor não autorizou o retorno: '+e.message)}};
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>show(b.dataset.screen));
