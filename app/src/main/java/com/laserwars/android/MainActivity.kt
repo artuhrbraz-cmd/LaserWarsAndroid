@@ -44,7 +44,12 @@ class MainActivity : Activity() {
         gameView.settings.mediaPlaybackRequiresUserGesture = false
         gameView.settings.allowFileAccess = false
         gameView.settings.allowContentAccess = false
-        gameView.webViewClient = WebViewClient()
+        gameView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                installMobileFireControls()
+            }
+        }
 
         gameView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
@@ -106,6 +111,68 @@ class MainActivity : Activity() {
             }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    private fun installMobileFireControls() {
+        val script = """
+            (function () {
+              if (window.__laserWarsTouchFixInstalled) return;
+              window.__laserWarsTouchFixInstalled = true;
+              var held = false;
+              function start() {
+                if (held) return;
+                held = true;
+                if (typeof window.startFireHold === 'function') window.startFireHold();
+              }
+              function stop() {
+                if (!held) return;
+                held = false;
+                if (typeof window.stopFireHold === 'function') window.stopFireHold();
+              }
+              function isFireButton(el) {
+                if (!el || !el.matches) return false;
+                var label = ((el.innerText || el.textContent || '') + ' ' +
+                  (el.getAttribute('aria-label') || '') + ' ' +
+                  (el.id || '') + ' ' + (el.className || '')).toLowerCase();
+                return /atirar|disparar|fire|shoot/.test(label);
+              }
+              function styleButton(el) {
+                if (el.dataset.lwFireFixed === '1') return;
+                el.dataset.lwFireFixed = '1';
+                el.style.setProperty('background', '#f00000', 'important');
+                el.style.setProperty('background-color', '#f00000', 'important');
+                el.style.setProperty('color', 'transparent', 'important');
+                el.style.setProperty('font-size', '0', 'important');
+                el.style.setProperty('text-shadow', 'none', 'important');
+                el.style.setProperty('border-color', '#f00000', 'important');
+                el.style.setProperty('user-select', 'none', 'important');
+                el.style.setProperty('-webkit-user-select', 'none', 'important');
+                el.style.setProperty('-webkit-tap-highlight-color', 'transparent', 'important');
+                el.style.setProperty('touch-action', 'none', 'important');
+                el.addEventListener('pointerdown', function(e) {
+                  e.preventDefault(); e.stopImmediatePropagation(); start();
+                  try { el.setPointerCapture(e.pointerId); } catch (_) {}
+                }, true);
+                ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(function(type) {
+                  el.addEventListener(type, function(e) { e.preventDefault(); stop(); }, true);
+                });
+                el.addEventListener('contextmenu', function(e) { e.preventDefault(); }, true);
+              }
+              function scan() {
+                document.querySelectorAll('button,[role="button"],input[type="button"],input[type="submit"]').forEach(function(el) {
+                  if (isFireButton(el)) styleButton(el);
+                });
+              }
+              document.addEventListener('pointerup', stop, true);
+              document.addEventListener('touchend', stop, true);
+              document.addEventListener('touchcancel', stop, true);
+              window.addEventListener('blur', stop);
+              document.addEventListener('visibilitychange', function() { if (document.hidden) stop(); });
+              scan();
+              new MutationObserver(scan).observe(document.documentElement, {childList:true,subtree:true,attributes:true});
+            })();
+        """.trimIndent()
+        gameView.evaluateJavascript(script, null)
     }
 
     private fun sendFireState(pressed: Boolean) {
