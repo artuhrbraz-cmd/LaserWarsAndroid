@@ -25,6 +25,10 @@ p{color:#9dbac7;line-height:1.5}button{border:0;border-radius:10px;padding:13px 
   for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html=await new Response(stream).text();
+  // Compatibility fixes for the first compressed bundle.
+  html=html.replace("target={id:remoteId,pos:v(...players[remoteId].pos).add(v(0,1.1,0))}","target={id:remoteId,pos:v(...players[remoteId].pos).add(v(0,-.45,0))}");
+  html=html.replace("if(isHost){processShot(packet)}else send(packet);","if(isHost){processShot(packet);if(!training)broadcast(packet)}else send(packet);");
+  html=html.replace("if(!isHost){players[remoteId]=p.state;if(remoteMesh){","players[remoteId]=p.state;if(remoteMesh){");
   document.open();document.write(html);document.close();
  }catch(error){status.textContent=error.message;retry.hidden=false;retry.onclick=()=>location.reload()}
 })();
