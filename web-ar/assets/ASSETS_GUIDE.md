@@ -1,4 +1,4 @@
-# Guia de mídias do Laser Wars AR
+# Guia de mídias do Real Fire Cam
 
 Adicione os arquivos usando exatamente estes nomes e caminhos. Os caminhos são relativos a `web-ar/`.
 
@@ -38,7 +38,7 @@ O volume do elemento de áudio é definido em 100%. O volume físico do celular 
 
 - `assets/images/share/cover.jpg`
 
-Recomendação: JPG 1200 × 630 px (proporção 1.91:1), com o título LASER WARS AR e uma arte de laser tag. Essa imagem é usada pelas prévias de compartilhamento (Open Graph/Twitter).
+Recomendação: JPG 1200 × 630 px (proporção 1.91:1), com o título REAL FIRE CAM e uma arte de laser tag. Essa imagem é usada pelas prévias de compartilhamento (Open Graph/Twitter).
 
 ## Importante
 
