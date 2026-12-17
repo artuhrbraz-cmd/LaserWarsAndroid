@@ -1,6 +1,6 @@
-# Laser Wars Android
+# Real Fire Cam Android
 
-Aplicativo Android nativo para abrir a versão online do Laser Wars em tela cheia, mantendo o multiplayer existente.
+Aplicativo Android nativo para abrir a versão online do Real Fire Cam em tela cheia, mantendo o multiplayer existente.
 
 ## Recursos planejados
 - WebView em tela cheia e orientação paisagem.
