@@ -241,6 +241,24 @@ function projectMarkerPoint(corners,u,v){
  const bottom={x:d.x+(c.x-d.x)*u,y:d.y+(c.y-d.y)*u};
  return{x:top.x+(bottom.x-top.x)*v,y:top.y+(bottom.y-top.y)*v};
 }
+function renderTrainingTargets(){
+ const layer=$('targets');
+ if(!layer)return;
+ layer.innerHTML='';
+ if(!S.trainingMode)return;
+ $('enemies').textContent=String(S.trainingTargets.filter(t=>t.visible!==false).length).padStart(2,'0');
+ S.trainingTargets.forEach(t=>{
+  if(t.visible===false||!Number.isFinite(t.screenX)||!Number.isFinite(t.screenY))return;
+  const el=document.createElement('div');
+  el.className='training-target';
+  el.dataset.trainingTarget=t.id;
+  el.style.left=t.screenX+'px';
+  el.style.top=t.screenY+'px';
+  el.style.setProperty('--target-scale',String(t.scale||1));
+  el.innerHTML='<span></span><b>'+String(t.label||'ALVO')+'</b>';
+  layer.appendChild(el);
+ });
+}
 function updateMarkerTargets(marker){
  const corners=marker.corners,edge=(Math.hypot(corners[1].x-corners[0].x,corners[1].y-corners[0].y)+Math.hypot(corners[2].x-corners[3].x,corners[2].y-corners[3].y))/2;
  const specs=[{u:-.62,v:.48,scale:1.35,label:'PERTO'},{u:1.62,v:.42,scale:1,label:'MÉDIO'},{u:.48,v:-.78,scale:.68,label:'LONGE'}];
