@@ -8,13 +8,13 @@
 <title>REAL FIRE CAM: APOCALYPSE</title>
 <style>
 :root{color-scheme:dark;--bg:#080b10;--panel:#111923;--line:#263747;--cyan:#59e6ee;--red:#ff4968;--muted:#93a5b5}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f2f7fb;font-family:system-ui,Arial,sans-serif}body{overflow:hidden}button{font:inherit;cursor:pointer}#app{height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));gap:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:var(--red)}.tag{font-size:9px;color:var(--cyan);border:1px solid #2d6470;border-radius:99px;padding:5px 8px;letter-spacing:1px}.screen{display:none;flex:1;min-height:0;overflow:auto}.screen.active{display:flex;flex-direction:column}.hero{margin:auto 0}.eyebrow{color:var(--red);font-size:10px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,9vw,54px);line-height:.98;margin:12px 0}.hero h1 span{color:var(--red)}.lead{color:#aab8c4;line-height:1.45;font-size:15px;max-width:560px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.card{background:linear-gradient(145deg,#172331,#101720);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:112px}.card b{display:block;color:var(--cyan);font-size:12px;margin-bottom:7px}.card p{margin:0;color:#a7b6c3;font-size:12px;line-height:1.35}.btn{border:1px solid #365265;background:#162532;color:#effaff;border-radius:9px;padding:13px 14px;font-weight:800;font-size:12px;letter-spacing:.4px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#061217}.btn.danger{border-color:#8b3447;background:#351824;color:#ffdce3}.btn:disabled{opacity:.4}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:11px;color:var(--muted);line-height:1.4;margin-top:12px}.stage{position:relative;flex:1;min-height:220px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#03070b}.stage video{width:100%;height:100%;object-fit:cover}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#02070b88,transparent 32%,transparent 65%,#02070bbb)}.cameraHint{position:absolute;z-index:2;top:12px;left:12px;right:12px;text-align:center;font-size:11px;text-shadow:0 2px 5px #000}.reticle{position:absolute;z-index:2;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid #dffcff;border-radius:50%;box-shadow:0 0 14px #59e6ee88}.reticle:before,.reticle:after{content:"";position:absolute;background:#dffcff}.reticle:before{width:1px;height:52px;left:50%;top:-9px}.reticle:after{height:1px;width:52px;top:50%;left:-9px}.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#07131ddd;border:1px solid var(--cyan);color:white;border-radius:7px;padding:5px 7px;font-size:10px;white-space:nowrap;pointer-events:none}.marker.window{border-color:#8ac7ff}.marker.wall{border-color:#ffc16c}.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.toolbar .btn{padding:11px 4px;font-size:10px}.sectionTitle{font-size:17px;font-weight:900;margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.list{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#111923;border-radius:99px;padding:6px 9px;color:#c9d5de;font-size:10px}.footer{display:flex;gap:8px}.footer>*{flex:1}.status{font-size:10px;color:var(--cyan);min-height:14px}.hidden{display:none!important}.zombie{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(58px,18vw,112px);filter:drop-shadow(0 0 18px #ff4968);text-align:center;transition:left .12s linear;pointer-events:none}.zombie small{display:block;font-size:10px;letter-spacing:2px;color:#ffdce3;text-shadow:0 2px 6px #000}.threatHud{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;text-align:center;font-size:11px;color:#fff;text-shadow:0 2px 5px #000}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f2f7fb;font-family:system-ui,Arial,sans-serif}body{overflow:hidden}button{font:inherit;cursor:pointer}#app{height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));gap:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:var(--red)}.tag{font-size:9px;color:var(--cyan);border:1px solid #2d6470;border-radius:99px;padding:5px 8px;letter-spacing:1px}.screen{display:none;flex:1;min-height:0;overflow:auto}.screen.active{display:flex;flex-direction:column}.hero{margin:auto 0}.eyebrow{color:var(--red);font-size:10px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,9vw,54px);line-height:.98;margin:12px 0}.hero h1 span{color:var(--red)}.lead{color:#aab8c4;line-height:1.45;font-size:15px;max-width:560px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.card{background:linear-gradient(145deg,#172331,#101720);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:112px}.card b{display:block;color:var(--cyan);font-size:12px;margin-bottom:7px}.card p{margin:0;color:#a7b6c3;font-size:12px;line-height:1.35}.btn{border:1px solid #365265;background:#162532;color:#effaff;border-radius:9px;padding:13px 14px;font-weight:800;font-size:12px;letter-spacing:.4px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#061217}.btn.danger{border-color:#8b3447;background:#351824;color:#ffdce3}.btn:disabled{opacity:.4}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:11px;color:var(--muted);line-height:1.4;margin-top:12px}.stage{position:relative;flex:1;min-height:220px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#03070b}.stage video{width:100%;height:100%;object-fit:cover}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#02070b88,transparent 32%,transparent 65%,#02070bbb)}.cameraHint{position:absolute;z-index:2;top:12px;left:12px;right:12px;text-align:center;font-size:11px;text-shadow:0 2px 5px #000}.reticle{position:absolute;z-index:2;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid #dffcff;border-radius:50%;box-shadow:0 0 14px #59e6ee88}.reticle:before,.reticle:after{content:"";position:absolute;background:#dffcff}.reticle:before{width:1px;height:52px;left:50%;top:-9px}.reticle:after{height:1px;width:52px;top:50%;left:-9px}.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#07131ddd;border:1px solid var(--cyan);color:white;border-radius:7px;padding:5px 7px;font-size:10px;white-space:nowrap;pointer-events:none}.marker.window{border-color:#8ac7ff}.marker.wall{border-color:#ffc16c}.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.toolbar .btn{padding:11px 4px;font-size:10px}.sectionTitle{font-size:17px;font-weight:900;margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.list{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#111923;border-radius:99px;padding:6px 9px;color:#c9d5de;font-size:10px}.footer{display:flex;gap:8px}.footer>*{flex:1}.status{font-size:10px;color:var(--cyan);min-height:14px}.hidden{display:none!important}.zombie{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;transition:left .12s linear;pointer-events:none;filter:drop-shadow(0 0 12px #ff496866)}.zombie small{display:block;font-size:10px;letter-spacing:2px;color:#ffdce3;text-shadow:0 2px 6px #000;margin-top:7px}.enemyBlock{width:62px;height:150px;position:relative;margin:auto;display:flex;flex-direction:column;align-items:center}.enemyHead{width:34px;height:34px;background:linear-gradient(135deg,#d6dce0,#697985);border:2px solid #f1f5f7;border-radius:5px}.enemyBody{width:54px;height:65px;margin-top:4px;background:linear-gradient(90deg,#394b59,#a2afb8 48%,#435461);border:2px solid #c5d0d7;border-radius:4px}.enemyLegs{display:flex;gap:7px;height:42px}.enemyLegs i{display:block;width:19px;height:42px;background:linear-gradient(90deg,#34424d,#85939c);border:2px solid #c5d0d7;border-top:0;border-radius:0 0 4px 4px}.threatHud{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;text-align:center;font-size:11px;color:#fff;text-shadow:0 2px 5px #000}
 @media(max-height:650px){#app{gap:8px;padding-top:8px;padding-bottom:8px}.hero h1{font-size:32px}.cards{margin:12px 0}.card{min-height:85px;padding:10px}}
 </style>
 </head>
 <body>
 <div id="app">
-<header class="top"><div class="brand">REAL FIRE CAM <span>/// APOCALYPSE</span></div><div class="tag">LABORATÓRIO • V0.1</div></header>
+<header class="top"><div class="brand">REAL FIRE CAM <span>/// APOCALYPSE</span></div><div class="tag">LABORATÓRIO • V0.2</div></header>
 <section id="home" class="screen active">
  <div class="hero">
   <div class="eyebrow">PROTÓTIPO INDEPENDENTE</div>
@@ -25,7 +25,7 @@
    <div class="card"><b>02 / EXPLORAÇÃO</b><p>Mais adiante, vamos testar deslocamento com limites e alertas de segurança.</p></div>
   </div>
   <button id="begin" class="btn primary" style="width:100%">INICIAR TESTE DE MAPEAMENTO</button>
-  <p class="note">Nesta primeira etapa ainda não há zumbis nem detecção automática de paredes. Os marcadores são experimentais e servem para validar a orientação do aparelho.</p>
+  <p class="note">As paredes ainda precisam ser marcadas manualmente. Nesta versão vamos testar se uma parede registrada antes do inimigo consegue escondê-lo.</p>
  </div>
 </section>
 <section id="mapper" class="screen">
@@ -44,7 +44,7 @@
  <div class="row"><span class="sectionTitle" style="font-size:13px">Pontos registrados</span><span id="count" class="pill">0 pontos</span></div>
  <div id="markers" class="list"><span class="note">Nenhum ponto marcado ainda.</span></div>
  <div class="footer"><button id="clear" class="btn danger">LIMPAR MAPA</button><button id="finish" class="btn primary">CONCLUIR ETAPA</button></div>
- <p class="note">Dica: gire devagar e marque cada porta e janela. Não caminhe enquanto olha para a tela. Os pontos desta versão não representam ainda uma planta 3D nem garantem oclusão real.</p>
+ <p class="note">Dica: marque uma porta/janela e depois marque uma parede na mesma direção. Ao marcar a parede, informe a distância aproximada. Não caminhe enquanto olha para a tela.</p>
 </section>
 <section id="summary" class="screen">
  <div class="hero">
@@ -58,16 +58,18 @@
 </section>
 <section id="threat" class="screen">
  <div class="row"><div><div class="eyebrow">ETAPA 02 / AMEAÇA DIRECIONAL</div><h2 class="sectionTitle">Detecte a entrada</h2></div><button id="backSummary" class="btn">VOLTAR</button></div>
- <div class="stage" id="threatStage"><video id="threatCamera" autoplay muted playsinline></video><div class="reticle"></div><div id="zombie" class="zombie hidden">🧟<small>AMEAÇA DETECTADA</small></div><div id="threatHud" class="threatHud">Aponte para uma entrada mapeada.</div></div>
+ <div class="stage" id="threatStage"><video id="threatCamera" autoplay muted playsinline></video><div class="reticle"></div><div id="zombie" class="zombie hidden"><div class="enemyBlock"><div class="enemyHead"></div><div class="enemyBody"></div><div class="enemyLegs"><i></i><i></i></div></div><small>BLOCO DE AMEAÇA • 3 M</small></div><div id="threatHud" class="threatHud">Aponte para uma entrada mapeada.</div></div>
  <div id="threatStatus" class="status">Aguardando câmera e orientação…</div>
  <div class="actions"><button id="simulate" class="btn danger">SIMULAR ENTRADA</button><button id="stopThreat" class="btn primary">ENCERRAR TESTE</button></div>
- <p class="note">Este é um teste direcional 2D: o inimigo aparece quando você olha para a direção aproximada de uma porta ou janela marcada. Ainda não existe posicionamento 3D, distância real ou oclusão por móveis e paredes.</p>
+ <p class="note">Protótipo de oclusão aproximada: o bloco aparece na direção de uma porta/janela, a 3 m simulados. Uma parede marcada na mesma direção e a uma distância menor que 3 m deve escondê-lo. As distâncias e posições ainda são manuais, não medidas pela câmera.</p>
 </section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const screens=['home','mapper','summary','threat'];
 let stream=null,orientation=null,points=[],threatStream=null,simulationTimer=null;
+const ENEMY_DISTANCE=3;
+function angleGap(a,b){return Math.abs(((a-b+540)%360)-180)}
 const labels={door:'PORTA',window:'JANELA',wall:'PAREDE'};
 function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id))}
 function setStatus(t){$('status').textContent=t}
@@ -93,7 +95,20 @@ async function startCamera(){
 function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('camera').srcObject=null;window.removeEventListener('deviceorientation',currentOrientation,true);}
 async function startThreatCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera não disponível.');threatStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('threatCamera').srcObject=threatStream;await $('threatCamera').play();$('threatStatus').textContent='Câmera ativa. Gire devagar para procurar uma entrada.';}catch(e){$('threatStatus').textContent='Não foi possível abrir a câmera: '+e.message;}}
 function stopThreatCamera(){if(threatStream){threatStream.getTracks().forEach(t=>t.stop());threatStream=null;}$('threatCamera').srcObject=null;window.removeEventListener('deviceorientation',currentOrientation,true);if(simulationTimer)clearTimeout(simulationTimer);}
-function renderThreat(){if(!orientation)return;const entries=points.filter(p=>p.kind==='door'||p.kind==='window').filter(p=>p.heading!==null);if(!entries.length){$('threatStatus').textContent='Marque ao menos uma porta ou janela com orientação disponível.';return;}let best=null;for(const p of entries){let d=((p.heading-orientation.alpha+540)%360)-180;if(!best||Math.abs(d)<Math.abs(best.delta))best={point:p,delta:d};}const visible=Math.abs(best.delta)<38;$('zombie').classList.toggle('hidden',!visible);if(visible){$('zombie').style.left=(50+best.delta/76*48)+'%';$('threatHud').textContent='ENTRADA À FRENTE • '+labels[best.point.kind];$('threatStatus').textContent='Ameaça na direção marcada ('+Math.round(Math.abs(best.delta))+'° do centro).';}else{$('threatHud').textContent='Vire o aparelho para procurar os acessos.';$('threatStatus').textContent='Nenhuma entrada no campo de visão. Direção mais próxima: '+Math.round(Math.abs(best.delta))+'°.';}}
+function renderThreat(){
+ if(!orientation){$('zombie').classList.add('hidden');return;}
+ const entries=points.filter(p=>(p.kind==='door'||p.kind==='window')&&p.heading!==null);
+ if(!entries.length){$('zombie').classList.add('hidden');$('threatStatus').textContent='Marque ao menos uma porta ou janela com orientação disponível.';return;}
+ let best=null;
+ for(const p of entries){const d=((p.heading-orientation.alpha+540)%360)-180;if(!best||Math.abs(d)<Math.abs(best.delta))best={point:p,delta:d};}
+ const inView=Math.abs(best.delta)<38;
+ const blocker=points.filter(p=>p.kind==='wall'&&p.heading!==null&&Number.isFinite(p.distance)&&p.distance<ENEMY_DISTANCE&&angleGap(p.heading,best.point.heading)<12).sort((a,b)=>a.distance-b.distance)[0];
+ const occluded=!!blocker,visible=inView&&!occluded;
+ $('zombie').classList.toggle('hidden',!visible);
+ if(visible){$('zombie').style.left=(50+best.delta/76*48)+'%';$('threatHud').textContent='AMEAÇA À FRENTE • DISTÂNCIA SIMULADA: 3 M';$('threatStatus').textContent='Bloco visível. Nenhuma parede marcada entre você e o inimigo.';}
+ else if(inView&&occluded){$('threatHud').textContent='PAREDE BLOQUEANDO A VISÃO';$('threatStatus').textContent='Inimigo oculto: parede marcada a '+blocker.distance.toFixed(1)+' m, antes do inimigo a 3 m.';}
+ else{$('threatHud').textContent='Procure uma entrada mapeada.';$('threatStatus').textContent='Nenhuma ameaça no campo de visão. Gire em direção à porta/janela marcada.';}
+}
 async function beginThreat(){if(!points.some(p=>(p.kind==='door'||p.kind==='window')&&p.heading!==null)){$('threatStatus').textContent='Não há portas/janelas com direção registrada. Volte e marque uma entrada com o sensor ativo.';show('threat');return;}show('threat');await enableOrientation();await startThreatCamera();renderThreat();}
 function simulateThreat(){const p=points.find(x=>x.kind==='door'||x.kind==='window');if(!p){$('threatStatus').textContent='Marque uma porta ou janela primeiro.';return;}$('zombie').style.left='50%';$('zombie').classList.remove('hidden');$('threatHud').textContent='SIMULAÇÃO • ZUMBI ENTRANDO PELA '+labels[p.kind];$('threatStatus').textContent='Entrada simulada para testar a interface.';if(simulationTimer)clearTimeout(simulationTimer);simulationTimer=setTimeout(()=>{if($('threat').classList.contains('active'))renderThreat();},3500);}
 function renderPoints(){
@@ -101,13 +116,15 @@ function renderPoints(){
  $('markers').innerHTML='';
  if(!points.length){$('markers').innerHTML='<span class="note">Nenhum ponto marcado ainda.</span>';return;}
  points.forEach((p,i)=>{
-  const b=document.createElement('span');b.className='pill';b.textContent=(i+1)+'. '+labels[p.kind]+(p.heading===null?' • direção indisponível':' • direção '+Math.round(p.heading)+'°');$('markers').appendChild(b);
+  const b=document.createElement('span');b.className='pill';b.textContent=(i+1)+'. '+labels[p.kind]+(p.heading===null?' • direção indisponível':' • direção '+Math.round(p.heading)+'°')+(p.kind==='wall'?' • '+p.distance+' m':'');$('markers').appendChild(b);
  });
  document.querySelectorAll('.marker').forEach(x=>x.remove());
 }
 function mark(kind){
  const heading=orientation&&Number.isFinite(orientation.alpha)?orientation.alpha:null;
- const point={kind,heading,createdAt:Date.now()};
+ const distance=kind==='wall'?Number(prompt('Distância aproximada até esta parede (em metros):','1.5')):ENEMY_DISTANCE;
+ if(kind==='wall'&&(!Number.isFinite(distance)||distance<=0)){setStatus('Distância inválida; parede não registrada.');return;}
+ const point={kind,heading,distance,createdAt:Date.now()};
  points.push(point);
  const el=document.createElement('div');el.className='marker '+kind;el.textContent=labels[kind];
  // Visualização temporária no centro da câmera: ainda não é âncora espacial persistente.
