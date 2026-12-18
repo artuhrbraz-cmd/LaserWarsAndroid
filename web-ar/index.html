@@ -247,7 +247,8 @@ function updateMarkerTargets(marker){
  S.trainingTargets=specs.map((q,i)=>{const p=projectMarkerPoint(corners,q.u,q.v);return{id:'mk'+i,scale:Math.max(.45,Math.min(1.7,q.scale*edge/145)),label:q.label,screenX:p.x*innerWidth/markerCanvas.width,screenY:p.y*innerHeight/markerCanvas.height,visible:true}}).filter(t=>!markerTargetsHidden.has(t.id));
  renderTrainingTargets();
 }
-function spawnTrainingTarget(){const id=[...markerTargetsHidden][0];if(id)markerTargetsHidden.delete(id)}\nfunction markerTrackingLoop(){
+function spawnTrainingTarget(){const id=[...markerTargetsHidden][0];if(id)markerTargetsHidden.delete(id)}
+function markerTrackingLoop(){
  if(!S.active||!S.trainingMode)return;
  markerLoopId=requestAnimationFrame(markerTrackingLoop);
  const video=$('cam');if(!markerDetector||video.readyState<2||!video.videoWidth)return;
